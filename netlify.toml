@@ -1,0 +1,33 @@
+# Site estático: sem build, publica a raiz do repositório.
+[build]
+  publish = "."
+  command = ""
+
+# Imagens mudam pouco: cache de 7 dias.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# CSS/JS sem hash no nome: sempre revalida, para o celular pegar a versão nova após cada deploy.
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Página 404 volta para o início
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
